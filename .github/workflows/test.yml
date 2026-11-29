@@ -17,10 +17,8 @@ jobs:
       matrix:
         os: [macos-latest, ubuntu-latest]
     steps:
+      # Also checks out this repo as the satisfies-labs/tap tap, so the formula under review is tested.
       - uses: Homebrew/actions/setup-homebrew@main
-      - uses: actions/checkout@v4
-      # Taps this checkout, so the formula under review is the one tested.
-      - run: brew tap satisfies-labs/tap "$GITHUB_WORKSPACE"
       - run: brew audit --strict --online satisfies-labs/tap/tuiaux
       - run: brew install satisfies-labs/tap/tuiaux
       - run: brew test satisfies-labs/tap/tuiaux
