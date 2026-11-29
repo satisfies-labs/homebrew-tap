@@ -1,7 +1,6 @@
 class Tuiaux < Formula
   desc "Your CI pipelines, live in your terminal: GitHub Actions and GitLab CI in one TUI"
   homepage "https://satisfies-labs.github.io/tuiaux-docs/"
-  version "1.0.0"
   license "MIT"
 
   on_macos do
