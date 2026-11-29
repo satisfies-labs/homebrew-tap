@@ -17,7 +17,7 @@ jobs:
       matrix:
         os: [macos-latest, ubuntu-latest]
     steps:
-      - uses: Homebrew/actions/setup-homebrew@master
+      - uses: Homebrew/actions/setup-homebrew@main
       - uses: actions/checkout@v4
       # Taps this checkout, so the formula under review is the one tested.
       - run: brew tap satisfies-labs/tap "$GITHUB_WORKSPACE"
