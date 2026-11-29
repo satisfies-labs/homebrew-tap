@@ -1,0 +1,26 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    name: formula (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@master
+      - uses: actions/checkout@v4
+      # Taps this checkout, so the formula under review is the one tested.
+      - run: brew tap satisfies-labs/tap "$GITHUB_WORKSPACE"
+      - run: brew audit --strict --online satisfies-labs/tap/tuiaux
+      - run: brew install satisfies-labs/tap/tuiaux
+      - run: brew test satisfies-labs/tap/tuiaux
